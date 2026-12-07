@@ -1,0 +1,27 @@
+[package]
+name = "xarm-bridge"
+version = "0.1.0"
+edition = "2021"
+description = "Tunnel a UFactory xArm / Lite 6 TCP control interface over XoQ (iroh P2P QUIC)"
+
+[dependencies]
+xoq = { path = "../..", default-features = false, features = ["iroh"] }
+tokio = { version = "1", features = ["full"] }
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+clap = { version = "4", features = ["derive"] }
+
+[[bin]]
+name = "xarm-bridge-server"
+path = "src/bin/server.rs"
+
+[[bin]]
+name = "xarm-bridge-client"
+path = "src/bin/client.rs"
+
+[profile.release]
+lto = "thin"
+
+# Standalone crate inside the XoQ repo, not a member of XoQ's workspace.
+[workspace]
